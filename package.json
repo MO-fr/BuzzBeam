@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/package.json",
   "name": "social-media-dashboard",
   "version": "0.1.0",
   "description": "A social media dashboard built with Next.js, Tailwind CSS, and Radix UI components.",
@@ -63,7 +64,7 @@
     "tailwind-merge": "^2.2.1",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^1.1.2",
-    "zustand": "^5.0.4"
+    "zustand": "^5.0.6"
   },
   "devDependencies": {
     "@types/node": "^20.11.28",

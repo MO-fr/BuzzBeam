@@ -1,31 +1,30 @@
 "use client"
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useSession } from "next-auth/react"
+import { create } from 'zustand'
 
-// Simple in-memory storage since we don't want to persist between sessions anyway
-let globalProfileImage = null
+// Create a Zustand store for global profile image state
+const useProfileImageStore = create((set) => ({
+  globalProfileImage: null,
+  setGlobalProfileImage: (image) => set({ globalProfileImage: image }),
+}))
 
 export function useProfileImage() {
   const { data: session } = useSession()
+  const { globalProfileImage, setGlobalProfileImage } = useProfileImageStore()
   const [profileImage, setProfileImageState] = useState(globalProfileImage)
-  
-  // Update our component state when the global value changes
-  useEffect(() => {
-    // This ensures we re-render when global image changes from elsewhere
-    setProfileImageState(globalProfileImage)
-  }, [globalProfileImage])
   
   // Set profile image both locally and globally
   const setProfileImage = (image) => {
-    globalProfileImage = image
+    setGlobalProfileImage(image)
     setProfileImageState(image)
     console.log("Profile image set")
   }
   
   // Remove profile image both locally and globally
   const removeProfileImage = () => {
-    globalProfileImage = null
+    setGlobalProfileImage(null)
     setProfileImageState(null)
     console.log("Profile image removed")
   }
